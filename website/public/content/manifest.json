@@ -1,0 +1,261 @@
+{
+  "series": "Beyond the Model \u2014 Architecting Enterprise AI for Production, Scale, and Trust",
+  "edition": "Draft Edition",
+  "author": "Sean Wong",
+  "book": [
+    {
+      "slug": "about-this-draft-edition",
+      "title": "About This Draft Edition",
+      "file": "content/books/00-front.md",
+      "description": "This book is labeled Draft Edition on its cover, in its running headers, and on every page footer \u2014 deliberately. The ideas inside are complete and production-grade; the label exists because enterprise AI architecture is\u2026",
+      "minutes": 3
+    },
+    {
+      "slug": "ch01-the-demo-to-production-chasm",
+      "title": "Chapter 1 \u2014 The Demo-to-Production Chasm",
+      "file": "content/books/01-chasm.md",
+      "description": "The first wave of enterprise AI was defined by spectacle. A single engineer with an API key, a weekend prompt, and a handful of curated PDFs could build a demo that stunned a boardroom. The underlying message was seducti\u2026",
+      "minutes": 9
+    },
+    {
+      "slug": "ch02-the-five-layer-enterprise-ai-stack",
+      "title": "Chapter 2 \u2014 The Five-Layer Enterprise AI Stack",
+      "file": "content/books/02-stack.md",
+      "description": "Good architecture is not bureaucratic overhead; it is the risk-management foundation that gives an AI product longevity, scalability, and defensibility. Teams that rush to production without it end up with brittle \"promp\u2026",
+      "minutes": 7
+    },
+    {
+      "slug": "ch03-deterministic-boundaries",
+      "title": "Chapter 3 \u2014 Deterministic Boundaries: The Model as Proposal Engine",
+      "file": "content/books/03-boundaries.md",
+      "description": "The central tension of AI engineering is that traditional software operates on a deterministic contract \u2014 input A produces output B, every time \u2014 whereas large language models are inherently probabilistic: input A yields\u2026",
+      "minutes": 6
+    },
+    {
+      "slug": "ch04-the-ai-gateway",
+      "title": "Chapter 4 \u2014 The AI Gateway: Routing, Caching, and Resilience",
+      "file": "content/books/04-gateway.md",
+      "description": "Models get faster, cheaper, and smarter every quarter. Hardcoding a flagship frontier model into every call path is both financially wasteful and operationally fragile: the pace of model releases makes any single-vendor\u2026",
+      "minutes": 7
+    },
+    {
+      "slug": "ch05-data-and-context-engineering",
+      "title": "Chapter 5 \u2014 Data and Context Engineering: Retrieval That Deserves Trust",
+      "file": "content/books/05-context.md",
+      "description": "Models are reasoning engines, not repositories of your company's institutional truth. Out of the box, they are blind to proprietary workflows, pricing exceptions, and internal policies. Consequently, the bottleneck in en\u2026",
+      "minutes": 7
+    },
+    {
+      "slug": "ch06-guardrails",
+      "title": "Chapter 6 \u2014 Guardrails: Defense in Depth at Runtime",
+      "file": "content/books/06-guardrails.md",
+      "description": "Traditional software security relied on clear boundaries, known code paths, and static permissions. Generative and agentic AI dissolves those assumptions, because untrusted data and trusted instructions share the exact s\u2026",
+      "minutes": 7
+    },
+    {
+      "slug": "ch07-identity-and-least-privilege",
+      "title": "Chapter 7 \u2014 Identity and Least Privilege: Scoped Tokens and the Broker",
+      "file": "content/books/07-identity.md",
+      "description": "The risk profile shifts dramatically when AI evolves from a read-only chatbot into a read-write agent capable of calling APIs, issuing refunds, or modifying records. The single greatest threat in agentic systems is exces\u2026",
+      "minutes": 7
+    },
+    {
+      "slug": "ch08-eval-driven-development",
+      "title": "Chapter 8 \u2014 Eval-Driven Development: The New Unit Testing",
+      "file": "content/books/08-evals.md",
+      "description": "Without deterministic pass/fail assertions, teams default to vibes-based engineering \u2014 tweaking a prompt, glancing at five manual examples, and shipping to production hoping nothing broke. This is the software equivalent\u2026",
+      "minutes": 6
+    },
+    {
+      "slug": "ch09-observability-and-evidence",
+      "title": "Chapter 9 \u2014 Observability and Evidence: X-Raying the Probabilistic Stack",
+      "file": "content/books/09-evidence.md",
+      "description": "You cannot operate what you cannot see. Traditional application monitoring \u2014 latency, error rate, throughput \u2014 is necessary but radically insufficient for AI systems, which add new observability dimensions: retrieval qua\u2026",
+      "minutes": 6
+    },
+    {
+      "slug": "ch10-the-operating-model",
+      "title": "Chapter 10 \u2014 The Operating Model: Threats, Maturity, and the Road to Autonomy",
+      "file": "content/books/10-operating.md",
+      "description": "Architecture is the skeleton; this chapter is the muscle that keeps the system alive in production. It covers the last three pieces of the platform: a threat model that names the attacks your defenses must hold (and how\u2026",
+      "minutes": 7
+    },
+    {
+      "slug": "appendices-and-glossary",
+      "title": "Appendix A \u2014 The Leader's Diagnostic Checklist",
+      "file": "content/books/90-back.md",
+      "description": "Take these ten questions into your next engineering, product, or architecture review. They compress the operating model of Chapter 10 into a checklist a leader can hold without a whiteboard. A \"no\" is not a failure \u2014 it\u2026",
+      "minutes": 5
+    }
+  ],
+  "workbook": [
+    {
+      "slug": "about-this-workbook",
+      "title": "About This Workbook",
+      "file": "content/workbook/00-front.md",
+      "description": "This workbook is the hands-on half of Beyond the Model. Each lab pairs a chapter of the Main Book with exercises you complete on paper or in the companion codebase, and every lab ends in a deliverable you can show a revi\u2026",
+      "minutes": 3
+    },
+    {
+      "slug": "labs",
+      "title": "Labs 1\u201310, Debugging Challenges, Worksheet & Rubric",
+      "file": "content/workbook/01-labs.md",
+      "description": "Scenario. Meridian Mutual's pilot refund workflow has five steps: classify intent, extract fields, retrieve policy, decide eligibility, draft the reply. Each step runs at 95% reliability. Operations wants to know why the\u2026",
+      "minutes": 12
+    },
+    {
+      "slug": "answer-keys",
+      "title": "Complete Answer Keys",
+      "file": "content/workbook/90-answer-keys.md",
+      "description": "Worked answers for every exercise in this workbook. Numbers are computed exactly; where a question invites judgment, the key gives the defensible answer and the reasoning a reviewer would accept.\u2026",
+      "minutes": 14
+    }
+  ],
+  "tutorials": [
+    {
+      "slug": "part-00-introduction",
+      "title": "Part 0 \u2014 Introduction: The Gateway We Are Going to Build",
+      "file": "content/tutorials/part-00-introduction.md",
+      "description": "<!-- BTM-TUTORIAL part-00 --\u2026",
+      "minutes": 9,
+      "part": 0,
+      "status": "Completed [\u2014] | Active: [Part 0] | Next: [Part 1]"
+    },
+    {
+      "slug": "part-01-project-setup",
+      "title": "Part 1 \u2014 Project Setup: Config, Secrets, and Structured Logging",
+      "file": "content/tutorials/part-01-project-setup.md",
+      "description": "<!-- BTM-TUTORIAL part-01 --\u2026",
+      "minutes": 6,
+      "part": 1,
+      "status": "Completed [Part 0] | Active: [Part 1] | Next: [Part 2]"
+    },
+    {
+      "slug": "part-02-model-adapters",
+      "title": "Part 2 \u2014 Model Adapters, Routing, and the Tenant Cache",
+      "file": "content/tutorials/part-02-model-adapters.md",
+      "description": "<!-- BTM-TUTORIAL part-02 --\u2026",
+      "minutes": 7,
+      "part": 2,
+      "status": "Completed [Parts 0\u20131] | Active: [Part 2] | Next: [Part 3]"
+    },
+    {
+      "slug": "part-03-guardrails",
+      "title": "Part 3 \u2014 Guardrails: Defense in Depth at Runtime",
+      "file": "content/tutorials/part-03-guardrails.md",
+      "description": "<!-- BTM-TUTORIAL part-03 --\u2026",
+      "minutes": 7,
+      "part": 3,
+      "status": "Completed [Parts 0\u20132] | Active: [Part 3] | Next: [Part 4]"
+    },
+    {
+      "slug": "part-04-identity-rbac",
+      "title": "Part 4 \u2014 Identity: Roles, Permissions, and On-Behalf-Of Tokens",
+      "file": "content/tutorials/part-04-identity-rbac.md",
+      "description": "<!-- BTM-TUTORIAL part-04 --\u2026",
+      "minutes": 6,
+      "part": 4,
+      "status": "Completed [Parts 0\u20133] | Active: [Part 4] | Next: [Part 5]"
+    },
+    {
+      "slug": "part-05-tool-broker",
+      "title": "Part 5 \u2014 The Tool Broker: Deny-by-Default Authorization and Idempotency",
+      "file": "content/tutorials/part-05-tool-broker.md",
+      "description": "<!-- BTM-TUTORIAL part-05 --\u2026",
+      "minutes": 7,
+      "part": 5,
+      "status": "Completed [Parts 0\u20134] | Active: [Part 5] | Next: [Part 6]"
+    },
+    {
+      "slug": "part-06-agent-gateway",
+      "title": "Part 6 \u2014 The Agent Runtime and the Gateway Pipeline",
+      "file": "content/tutorials/part-06-agent-gateway.md",
+      "description": "<!-- BTM-TUTORIAL part-06 --\u2026",
+      "minutes": 8,
+      "part": 6,
+      "status": "Completed [Parts 0\u20135] | Active: [Part 6] | Next: [Part 7]"
+    },
+    {
+      "slug": "part-07-evidence",
+      "title": "Part 7 \u2014 Evidence: Tamper-Evident Audit and Privacy-Preserving Telemetry",
+      "file": "content/tutorials/part-07-evidence.md",
+      "description": "<!-- BTM-TUTORIAL part-07 --\u2026",
+      "minutes": 6,
+      "part": 7,
+      "status": "Completed [Parts 0\u20136] | Active: [Part 7] | Next: [Part 8]"
+    },
+    {
+      "slug": "part-08-evals-redteam",
+      "title": "Part 8 \u2014 Evals, Red Team, and the Capstone: A System That Argues for Itself",
+      "file": "content/tutorials/part-08-evals-redteam.md",
+      "description": "<!-- BTM-TUTORIAL part-08 --\u2026",
+      "minutes": 8,
+      "part": 8,
+      "status": "Completed [Parts 0\u20137] | Active: [Part 8] | Next: [\u2014]"
+    }
+  ],
+  "downloads": [
+    {
+      "label": "Main Book (PDF)",
+      "file": "content/downloads/main-book.pdf",
+      "kind": "pdf"
+    },
+    {
+      "label": "Companion Workbook (PDF)",
+      "file": "content/downloads/companion-workbook.pdf",
+      "kind": "pdf"
+    }
+  ],
+  "comics": [
+    {
+      "title": "Demo Dan vs Production Pat",
+      "chapter": "Chapter 1",
+      "file": "content/comics/c01-dan-pat.png"
+    },
+    {
+      "title": "The TCO Bucket",
+      "chapter": "Chapter 1",
+      "file": "content/comics/c02-leaky-bucket.png"
+    },
+    {
+      "title": "The Eager Intern and the Broker",
+      "chapter": "Chapter 3",
+      "file": "content/comics/c03-intern.png"
+    },
+    {
+      "title": "Guardrails: The Bouncer",
+      "chapter": "Chapter 6",
+      "file": "content/comics/c04-bouncer.png"
+    },
+    {
+      "title": "OBO Tokens: The Wristband",
+      "chapter": "Chapter 7",
+      "file": "content/comics/c05-wristband.png"
+    },
+    {
+      "title": "Idempotency: The Retry That Tried Twice",
+      "chapter": "Chapter 7",
+      "file": "content/comics/c06-double-refund.png"
+    },
+    {
+      "title": "The Eval Scorecard",
+      "chapter": "Chapter 8",
+      "file": "content/comics/c07-report-card.png"
+    },
+    {
+      "title": "The Evidence Wax Seal",
+      "chapter": "Chapter 9",
+      "file": "content/comics/c08-seal.png"
+    },
+    {
+      "title": "Autonomy Ladder",
+      "chapter": "Chapter 10",
+      "file": "content/comics/c09-autonomy-ladder.png"
+    },
+    {
+      "title": "The Learning Loop",
+      "chapter": "Chapter 10",
+      "file": "content/comics/c10-flywheel.png"
+    }
+  ]
+}

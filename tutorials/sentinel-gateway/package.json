@@ -1,0 +1,25 @@
+{
+  "name": "sentinel-gateway",
+  "version": "1.0.0",
+  "description": "Reference implementation for the Beyond the Model tutorial series: a production-grade AI gateway with guardrails, RBAC, an agent runtime, tamper-evident evidence, evals, and a red-team harness. Runs fully offline against a deterministic mock model.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "demo": "tsx src/demo.ts",
+    "redteam": "tsx src/redteam.ts",
+    "evals": "tsx src/evals.ts",
+    "verify": "npm run typecheck && npm run test && npm run evals && npm run redteam && npm run demo"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  }
+}

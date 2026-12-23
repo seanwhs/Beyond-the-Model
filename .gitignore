@@ -1,0 +1,16 @@
+# Build artifacts
+node_modules/
+dist/
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Environment (secrets never live in this repo)
+.env
+.env.*

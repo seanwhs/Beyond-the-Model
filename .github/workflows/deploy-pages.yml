@@ -1,0 +1,85 @@
+# Deploy the website to GitHub Pages.
+#
+# Works in BOTH repository layouts without edits:
+#   1. this monorepo (website code lives in ./website), or
+#   2. a standalone repo containing only the website (package.json at root,
+#      e.g. when the website/ folder is copied into a fresh repository —
+#      this same file ships at website/.github/workflows/deploy-pages.yml).
+#
+# The VITE_BASE environment variable injects the repository sub-path so the
+# built site is served correctly from https://<user>.github.io/<repo-name>/.
+
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Repository sub-path base for Vite (see vite.config.ts).
+      VITE_BASE: /${{ github.event.repository.name }}/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22 (with npm cache)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          # Point the cache at whichever lockfile exists (monorepo or standalone).
+          cache-dependency-path: |
+            ${{ hashFiles('website/package-lock.json') || 'package-lock.json' }}
+
+      - name: Detect website directory
+        id: detect
+        run: |
+          if [ -f website/package.json ]; then
+            echo "dir=website" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install (npm ci — deterministic, uses the committed lockfile)
+        run: npm ci
+        working-directory: ${{ steps.detect.outputs.dir }}
+
+      - name: Build
+        run: npm run build
+        working-directory: ${{ steps.detect.outputs.dir }}
+
+      - name: SPA fallback (index.html -> 404.html)
+        run: cp dist/index.html dist/404.html
+        working-directory: ${{ steps.detect.outputs.dir }}
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.detect.outputs.dir }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

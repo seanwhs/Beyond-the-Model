@@ -1,0 +1,6 @@
+{
+  "suite": "sentinel-gateway-golden",
+  "passRate": 1.0,
+  "recordedAt": "2026-12-23",
+  "note": "The ratchet baseline: pass rate may hold or rise, never fall. Update only with --update after a reviewed improvement."
+}

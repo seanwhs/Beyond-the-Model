@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 27% 97%;
+    --foreground: 222 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 40% 12%;
+    --primary: 199 89% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 25% 92%;
+    --secondary-foreground: 222 35% 18%;
+    --muted: 214 20% 92%;
+    --muted-foreground: 217 15% 42%;
+    --accent: 20 90% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --ink: 221 45% 16%;
+    --ink-foreground: 180 65% 70%;
+    --border: 214 22% 86%;
+    --input: 214 22% 82%;
+    --ring: 199 89% 42%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* ── Markdown reading experience ─────────────────────────────────────── */
+
+.md-body {
+  @apply text-[15.5px] leading-[1.75] text-foreground;
+  overflow-wrap: break-word;
+}
+.md-body h1 {
+  @apply mt-2 mb-4 text-3xl font-bold tracking-tight text-ink;
+}
+.md-body h2 {
+  @apply mt-9 mb-3 border-b border-border pb-1.5 text-[1.45rem] font-bold text-ink;
+}
+.md-body h3 {
+  @apply mt-7 mb-2 text-xl font-semibold text-ink;
+}
+.md-body p {
+  @apply my-4;
+}
+.md-body ul,
+.md-body ol {
+  @apply my-4 ml-6 space-y-1.5;
+}
+.md-body ul {
+  @apply list-disc;
+}
+.md-body ol {
+  @apply list-decimal;
+}
+.md-body li {
+  @apply pl-1;
+}
+.md-body a {
+  @apply font-medium text-primary underline underline-offset-2 hover:text-accent;
+}
+.md-body blockquote {
+  @apply my-4 border-l-4 border-primary/50 bg-card py-2 pl-4 pr-3 italic text-muted-foreground;
+}
+.md-body img {
+  @apply mx-auto my-5 max-w-full h-auto rounded-lg border border-border bg-white p-1;
+}
+.md-body hr {
+  @apply my-8 border-border;
+}
+.md-body strong {
+  @apply font-semibold text-ink;
+}
+.md-body table {
+  @apply my-5 w-full border-collapse text-sm;
+}
+.md-body th {
+  @apply border border-border bg-muted px-3 py-2 text-left font-semibold;
+}
+.md-body td {
+  @apply border border-border px-3 py-2 align-top;
+}
+.md-body tr:nth-child(even) td {
+  @apply bg-muted/40;
+}
+
+/* code blocks */
+.md-body pre {
+  @apply relative my-5 overflow-x-auto rounded-lg bg-ink p-4 text-[13px] leading-relaxed text-slate-200;
+}
+.md-body pre code {
+  @apply bg-transparent font-mono;
+}
+.md-body code {
+  @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.86em] text-ink;
+}
+.md-body pre code {
+  @apply px-0 text-slate-200;
+}
+
+/* callouts (::: blocks from the book sources) */
+.md-callout {
+  @apply my-6 rounded-lg border-l-4 border-accent bg-card p-4 shadow-sm;
+}
+.md-callout-title {
+  @apply mb-1.5 text-xs font-bold uppercase tracking-[0.14em] text-accent;
+}
+.md-callout > p {
+  @apply my-2 text-[15px] text-muted-foreground;
+}
+.md-callout > p:first-of-type {
+  @apply mt-0;
+}
+
+/* interactive task checkboxes (workbook) */
+.md-body li.task {
+  @apply list-none -ml-6 flex items-start gap-2 py-0.5;
+}
+.md-body li.task input[type="checkbox"] {
+  @apply mt-1.5 h-4 w-4 shrink-0 cursor-pointer accent-teal-600;
+}
+.md-body li.task.done {
+  @apply text-muted-foreground;
+}
+.md-body li.task.done .task-label {
+  @apply line-through decoration-muted-foreground/50;
+}
+
+/* mermaid */
+.mermaid-svg {
+  @apply my-6 overflow-x-auto rounded-lg border border-border bg-white p-4 text-center;
+}
+
+/* copy button on code blocks */
+.code-copy {
+  @apply absolute right-2 top-2 rounded-md border border-white/20 bg-white/10 px-2 py-1 text-[11px] font-medium text-slate-300 opacity-0 transition-opacity hover:bg-white/20;
+}
+pre:hover .code-copy {
+  @apply opacity-100;
+}
+
+/* highlight.js — github-dark-ish, hand-rolled to match the ink theme */
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-doctag, .hljs-type, .hljs-name, .hljs-strong {
+  color: #7dd3fc;
+}
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute, .hljs-meta .hljs-string {
+  color: #fca5a5;
+}
+.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link, .hljs-variable, .hljs-template-variable {
+  color: #fdba74;
+}
+.hljs-title, .hljs-title.class_, .hljs-title.function_, .hljs-built_in {
+  color: #86efac;
+}
+.hljs-comment, .hljs-quote, .hljs-deletion {
+  color: #94a3b8;
+  font-style: italic;
+}
+.hljs-emphasis {
+  font-style: italic;
+}
