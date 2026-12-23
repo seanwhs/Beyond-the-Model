@@ -42,7 +42,8 @@ jobs:
           cache: npm
           # Point the cache at whichever lockfile exists (monorepo or standalone).
           cache-dependency-path: |
-            ${{ hashFiles('website/package-lock.json') || 'package-lock.json' }}
+            website/package-lock.json
+            package-lock.json
 
       - name: Detect website directory
         id: detect
